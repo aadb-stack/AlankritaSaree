@@ -1,0 +1,240 @@
+/* ============================================================
+   ALANKRITA — animations.css  ·  BLACK & GOLD EDITION
+   ============================================================ */
+
+/* Marquee for hero strip */
+@keyframes marquee {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* Marquee text strip */
+@keyframes marqueeText {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* Fade up for scroll reveals */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(40px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Fade in */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* Shimmer for image placeholders */
+@keyframes shimmer {
+  0%   { background-position: 200% 50%; }
+  50%  { background-position: 0%   50%; }
+  100% { background-position: 200% 50%; }
+}
+
+/* Flowing gold gradient (for text & bars) */
+@keyframes goldFlow {
+  0%   { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+
+/* Ambient background drift */
+@keyframes ambientShift {
+  0%   { transform: translate(0, 0) scale(1); opacity: 0.9; }
+  50%  { transform: translate(2%, -1%) scale(1.05); opacity: 1; }
+  100% { transform: translate(-1%, 2%) scale(1); opacity: 0.85; }
+}
+
+/* Subtle pulse for gold elements */
+@keyframes goldPulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.7; }
+}
+
+/* Hero scroll cue dot */
+@keyframes scrollDot {
+  0%   { top: -50%; }
+  100% { top: 100%; }
+}
+
+/* Slide in from right */
+@keyframes slideInRight {
+  from { transform: translateX(100%); opacity: 0; }
+  to   { transform: translateX(0);    opacity: 1; }
+}
+
+/* Scale in */
+@keyframes scaleIn {
+  from { transform: scale(0.95); opacity: 0; }
+  to   { transform: scale(1);    opacity: 1; }
+}
+
+/* Spin */
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+/* Float — subtle hover bob for hero text */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-8px); }
+}
+
+/* Gold line draw */
+@keyframes drawLine {
+  from { width: 0; }
+  to   { width: 60px; }
+}
+
+/* Heart burst pop when shortlisted */
+@keyframes heartPop {
+  0%   { transform: scale(1); }
+  40%  { transform: scale(1.35); }
+  100% { transform: scale(1); }
+}
+.product-heart.active svg { animation: heartPop 0.45s cubic-bezier(0.22,1,0.36,1); }
+
+/* Gold sparkle particles (hero) */
+@keyframes sparkleFloat {
+  0%   { transform: translateY(0) scale(1); opacity: 0; }
+  10%  { opacity: 0.8; }
+  90%  { opacity: 0.4; }
+  100% { transform: translateY(-120px) scale(0.3); opacity: 0; }
+}
+
+/* ── STAGGER CHILDREN ──────────────────────────────────────── */
+.stagger-children > * {
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.stagger-children > *:nth-child(1) { animation-delay: 0.05s; }
+.stagger-children > *:nth-child(2) { animation-delay: 0.15s; }
+.stagger-children > *:nth-child(3) { animation-delay: 0.25s; }
+.stagger-children > *:nth-child(4) { animation-delay: 0.35s; }
+.stagger-children > *:nth-child(5) { animation-delay: 0.45s; }
+.stagger-children > *:nth-child(6) { animation-delay: 0.55s; }
+
+/* Page transition */
+.page-enter { animation: fadeIn 0.6s ease forwards; }
+
+/* ── HERO TEXT FLOAT ───────────────────────────────────────── */
+.hero-headline { animation: float 6s ease-in-out infinite; }
+
+/* ── GOLD DIVIDER LINE ─────────────────────────────────────── */
+.gold-divider {
+  display: block;
+  height: 1px;
+  background: var(--accent-gold);
+  margin: 0 auto 28px;
+  animation: drawLine 1.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation-play-state: paused;
+}
+.reveal.visible .gold-divider { animation-play-state: running; }
+
+/* ── GOLD SPARKLE PARTICLES (hero) ─────────────────────────── */
+.sparkle-layer { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 1; }
+.sparkle {
+  position: absolute;
+  width: 3px; height: 3px;
+  background: var(--gold-light);
+  border-radius: 50%;
+  box-shadow: 0 0 6px 1px rgba(240,220,160,0.8);
+  animation: sparkleFloat linear infinite;
+}
+
+/* ── CUSTOM CURSOR ─────────────────────────────────────────── */
+@media (pointer: fine) {
+  body { cursor: none; }
+  a, button, .product-card, .reel-thumb, .calendar-day, .time-slot-btn, input, textarea, label { cursor: none; }
+}
+
+.cursor-ring {
+  position: fixed;
+  top: 0; left: 0;
+  width: 36px; height: 36px;
+  border: 1px solid var(--accent-gold);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 99999;
+  transition: width 0.3s ease, height 0.3s ease, border-color 0.3s ease, opacity 0.3s ease, background 0.3s ease;
+  opacity: 0.7;
+  mix-blend-mode: difference;
+}
+.cursor-ring.hovered {
+  width: 60px; height: 60px;
+  border-color: var(--gold-light);
+  opacity: 1;
+  background: rgba(212,175,55,0.10);
+}
+.cursor-dot {
+  position: fixed;
+  top: 0; left: 0;
+  width: 6px; height: 6px;
+  background: var(--gold-light);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 100000;
+  box-shadow: 0 0 8px 1px rgba(240,220,160,0.7);
+}
+
+/* ── SCROLL REVEAL VARIANTS ────────────────────────────────── */
+.reveal-left {
+  opacity: 0;
+  transform: translateX(-40px);
+  transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal-left.visible { opacity: 1; transform: translateX(0); }
+
+.reveal-right {
+  opacity: 0;
+  transform: translateX(40px);
+  transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal-right.visible { opacity: 1; transform: translateX(0); }
+
+.reveal-scale {
+  opacity: 0;
+  transform: scale(0.94);
+  transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal-scale.visible { opacity: 1; transform: scale(1); }
+
+/* ── PRODUCT CARD HOVER LIFT ───────────────────────────────── */
+.product-card {
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.5s ease, border-color 0.5s ease;
+}
+.product-card:hover {
+  border-color: var(--border-strong);
+  box-shadow: 0 24px 60px rgba(0,0,0,0.5), 0 0 30px rgba(212,175,55,0.12);
+}
+
+/* ── BUTTON SHINE SWEEP ────────────────────────────────────── */
+.btn { position: relative; overflow: hidden; }
+.btn::before {
+  content: '';
+  position: absolute;
+  top: 0; left: -100%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(120deg, transparent, rgba(255,255,255,0.35), transparent);
+  transition: left 0.5s ease;
+}
+.btn:hover::before { left: 140%; }
+
+/* ── SECTION GOLD LINE ACCENT ──────────────────────────────── */
+.gold-label::before {
+  content: '';
+  display: inline-block;
+  width: 0;
+  height: 1px;
+  background: var(--accent-gold);
+  vertical-align: middle;
+  margin-right: 10px;
+  transition: width 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.3s;
+}
+.visible ~ * .gold-label::before,
+.gold-label.visible::before,
+.reveal.visible .gold-label::before { width: 24px; }
